@@ -1,26 +1,141 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-healthy: #10b981;
+  --color-mild: #fbbf24;
+  --color-moderate: #f97316;
+  --color-severe: #ef4444;
+  --color-critical: #dc2626;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #f8fafc, #ecfdf5, #f0fdfa);
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Severity colors */
+.severity-low {
+  background-color: rgba(220, 252, 231, 1);
+  /* bg-green-100 */
+  color: rgba(22, 101, 52, 1);
+  /* text-green-800 */
+  border-color: rgba(134, 239, 172, 1);
+  /* border-green-300 */
+}
+
+.severity-moderate {
+  background-color: rgba(254, 249, 195, 1);
+  /* bg-yellow-100 */
+  color: rgba(133, 77, 14, 1);
+  /* text-yellow-800 */
+  border-color: rgba(253, 224, 71, 1);
+  /* border-yellow-300 */
+}
+
+.severity-high {
+  background-color: rgba(255, 237, 213, 1);
+  /* bg-orange-100 */
+  color: rgba(154, 52, 18, 1);
+  /* text-orange-800 */
+  border-color: rgba(253, 186, 116, 1);
+  /* border-orange-300 */
+}
+
+.severity-critical {
+  background-color: rgba(254, 226, 226, 1);
+  /* bg-red-100 */
+  color: rgba(153, 27, 27, 1);
+  /* text-red-800 */
+  border-color: rgba(252, 165, 165, 1);
+  /* border-red-300 */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgba(243, 244, 246, 1);
+  /* bg-gray-100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(52, 211, 153, 1);
+  /* bg-emerald-400 */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(16, 185, 129, 1);
+  /* bg-emerald-500 */
+}
+
+/* Card hover effects */
+.hover-lift {
+  transition: all 0.3s ease-in-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Glassmorphism effect */
+.glass {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }

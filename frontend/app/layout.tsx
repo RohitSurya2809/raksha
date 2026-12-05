@@ -7,6 +7,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "RAKSHA - AI Crop Disease Detection",
   description: "Real-time AI Crop Health Shield - Your Harvest's Guardian Angel",
+  keywords: ["crop disease detection", "agriculture AI", "plant health", "RAKSHA"],
 };
 
 export default function RootLayout({

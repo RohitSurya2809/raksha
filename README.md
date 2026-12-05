@@ -119,3 +119,8 @@ See [DEV_NOTES.md](./DEV_NOTES.md) for:
 ## 📄 License
 
 MIT License - Built for farmers, by developers who care.
+
+
+## Prerequisites
+
+- Node.js 18+ and npm

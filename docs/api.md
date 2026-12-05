@@ -203,3 +203,9 @@ To integrate a real AI model:
    - Custom trained model
 
 The frontend will work seamlessly with real AI as long as the response format matches the `GuardianResult` interface.
+
+
+## Error Responses
+
+- `400 Bad Request`: Missing image, unsupported file type, or file larger than 10MB.
+- `500 Internal Server Error`: Unexpected analysis failure.

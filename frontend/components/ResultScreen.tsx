@@ -48,6 +48,7 @@ export default function ResultScreen({ result }: ResultScreenProps) {
                     {/* Icon */}
                     <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${getSeverityBgGradient(result.severity)} flex items-center justify-center shadow-lg flex-shrink-0`}>
                         <svg
+                            aria-hidden="true"
                             className="w-10 h-10 text-white"
                             fill="none"
                             stroke="currentColor"

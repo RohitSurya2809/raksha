@@ -6,7 +6,8 @@ const storage = multer.memoryStorage();
 // File filter to accept only images
 const fileFilter = (req: any, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
     // Accept only image files
-    if (file.mimetype.startsWith('image/')) {
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+    if (allowed.includes(file.mimetype)) {
         cb(null, true);
     } else {
         cb(new Error('Only image files are allowed'));

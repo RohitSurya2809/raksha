@@ -73,6 +73,9 @@ const MOCK_DISEASES = [
  * In production, this would call a real AI model (TensorFlow, PyTorch, or cloud API)
  */
 export async function analyzeImage(imageBuffer: Buffer): Promise<GuardianResult> {
+    if (!imageBuffer || imageBuffer.length === 0) {
+        throw new Error('Image buffer is empty');
+    }
     // Simulate processing delay
     await new Promise(resolve => setTimeout(resolve, 1500));
 

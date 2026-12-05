@@ -40,6 +40,11 @@ export default function ImageUpload({ onImageSelect, disabled }: ImageUploadProp
     };
 
     const handleFile = (file: File) => {
+        const MAX_SIZE_BYTES = 10 * 1024 * 1024;
+        if (file.size > MAX_SIZE_BYTES) {
+            alert('Image size must be less than 10MB');
+            return;
+        }
         if (!file.type.startsWith('image/')) {
             alert('Please upload an image file (JPG, PNG, etc.)');
             return;

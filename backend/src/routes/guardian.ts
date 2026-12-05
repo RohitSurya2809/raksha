@@ -43,7 +43,7 @@ router.post('/protect', upload.single('image'), async (req: Request, res: Respon
                 });
             }
 
-            if (error.message.includes('File too large')) {
+            if (error.message.includes('File too large') || (error as { code?: string }).code === 'LIMIT_FILE_SIZE') {
                 return res.status(400).json({
                     error: 'File Too Large',
                     message: 'Image size must be less than 10MB'

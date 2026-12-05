@@ -56,7 +56,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600">Your Harvest's Guardian Angel</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2" aria-live="polite">
               <div className={`w-2 h-2 rounded-full ${backendStatus === 'online' ? 'bg-green-500 animate-pulse' : backendStatus === 'offline' ? 'bg-red-500' : 'bg-yellow-500'}`} />
               <span className="text-xs text-gray-600">
                 {backendStatus === 'online' ? 'Online' : backendStatus === 'offline' ? 'Offline' : 'Checking...'}

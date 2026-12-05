@@ -181,3 +181,10 @@ This MVP provides a strong foundation. The architecture is designed for easy ext
 ---
 
 **Built with ❤️ for farmers worldwide** 🌱
+
+
+## Quick Health Check
+
+```bash
+curl -s http://localhost:3001/health
+```

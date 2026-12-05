@@ -24,7 +24,7 @@ export interface ApiError {
     message: string;
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001';
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001').replace(/\/+$/, '');
 
 /**
  * Analyze a crop image using the RAKSHA Guardian API
